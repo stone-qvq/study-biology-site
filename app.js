@@ -347,7 +347,7 @@ function renderApp() {
           <button class="button button-quiet" id="regenerate">只换试卷预览</button>
           <button class="button button-primary" id="generate-docx">生成并下载 WPS 试卷 <span>.docx</span></button>
         </div>
-        <p class="download-hint">网页下载的试卷可在 WPS 中编辑；浏览器不能直接控制 WPS。如需在 WPS 窗口中自动输入并显示流线鼠标光效，请下载脚本后在 Windows 本机运行（支持数学、生物）。</p>
+        <p class="download-hint">网页下载的试卷可在 WPS 中编辑；浏览器不能直接控制 WPS。如需在 WPS 窗口中自动输入并显示彩色箭头流线，请下载脚本后在 Windows 本机运行（支持数学、生物）。生成后切到 WPS 并移动鼠标即可看到拖尾；按 Ctrl+Shift+F12 关闭效果。</p>
         <a class="script-download" href="generate-wps-paper.ps1" download>下载 WPS 自动生成脚本 ↗</a>
         ${currentDocxUrl ? `<a class="download-again" href="${escapeHtml(currentDocxUrl)}" download="${escapeHtml(currentDocxName)}">重新下载刚生成的 ${escapeHtml(currentDocxName)} ↗</a>` : ""}
       </section>

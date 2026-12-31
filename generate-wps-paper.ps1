@@ -27,6 +27,10 @@ namespace WpsAutomation {
     [DllImport("user32.dll")] private static extern bool GetCursorPos(out NativePoint point);
     [DllImport("user32.dll")] private static extern bool SetCursorPos(int x, int y);
     [DllImport("user32.dll")] private static extern bool GetWindowRect(IntPtr handle, out NativeRect rect);
+    [DllImport("user32.dll")] private static extern IntPtr GetForegroundWindow();
+    [DllImport("user32.dll")] private static extern bool IsIconic(IntPtr handle);
+    [DllImport("user32.dll")] private static extern IntPtr GetAncestor(IntPtr handle, uint flags);
+    [DllImport("user32.dll")] private static extern bool SetForegroundWindow(IntPtr handle);
 
     public static int[] CursorPosition() {
       NativePoint point;
@@ -41,6 +45,16 @@ namespace WpsAutomation {
       if (!GetWindowRect(new IntPtr(handle), out rect)) throw new InvalidOperationException("Cannot read the WPS window position.");
       return new int[] { rect.Left, rect.Top, rect.Right, rect.Bottom };
     }
+
+    private static IntPtr RootWindow(IntPtr handle) {
+      IntPtr root = GetAncestor(handle, 2);
+      return root == IntPtr.Zero ? handle : root;
+    }
+
+    public static int RootWindowHandle(int handle) { return RootWindow(new IntPtr(handle)).ToInt32(); }
+    public static bool ActivateWindow(int handle) { return SetForegroundWindow(RootWindow(new IntPtr(handle))); }
+    public static bool IsWindowActive(int handle) { return RootWindow(GetForegroundWindow()) == RootWindow(new IntPtr(handle)); }
+    public static bool IsWindowMinimized(int handle) { return IsIconic(new IntPtr(handle)); }
   }
 
   public sealed class FlowOverlay : Form {
@@ -52,12 +66,24 @@ namespace WpsAutomation {
 
     private readonly List<Sample> samples = new List<Sample>();
     private readonly Timer timer = new Timer();
+    private readonly IntPtr targetWindow;
+    private bool stopHotkeyRegistered;
+    private const int StopHotkeyId = 1;
+    private const int HotkeyMessage = 0x0312;
+    private static readonly Color[] CursorColors = new Color[] {
+      Color.FromArgb(80, 168, 255),
+      Color.FromArgb(255, 119, 165),
+      Color.FromArgb(255, 171, 91),
+      Color.FromArgb(155, 117, 220),
+      Color.FromArgb(112, 201, 126)
+    };
 
-    public FlowOverlay() {
+    public FlowOverlay(int windowHandle) {
+      targetWindow = new IntPtr(Desktop.RootWindowHandle(windowHandle));
       FormBorderStyle = FormBorderStyle.None;
       ShowInTaskbar = false;
       StartPosition = FormStartPosition.Manual;
-      Bounds = SystemInformation.VirtualScreen;
+      RefreshTargetBounds();
       BackColor = Color.Magenta;
       TransparencyKey = Color.Magenta;
       TopMost = true;
@@ -66,6 +92,8 @@ namespace WpsAutomation {
       timer.Tick += (sender, args) => TrackPointer();
       timer.Start();
     }
+
+    public bool StopHotkeyRegistered { get { return stopHotkeyRegistered; } }
 
     protected override bool ShowWithoutActivation { get { return true; } }
 
@@ -77,9 +105,58 @@ namespace WpsAutomation {
       }
     }
 
+    protected override void OnHandleCreated(EventArgs args) {
+      base.OnHandleCreated(args);
+      stopHotkeyRegistered = RegisterHotKey(Handle, StopHotkeyId, 0x0002 | 0x0004, 0x7B);
+    }
+
+    protected override void OnHandleDestroyed(EventArgs args) {
+      if (stopHotkeyRegistered) {
+        UnregisterHotKey(Handle, StopHotkeyId);
+        stopHotkeyRegistered = false;
+      }
+      base.OnHandleDestroyed(args);
+    }
+
+    protected override void WndProc(ref Message message) {
+      if (message.Msg == HotkeyMessage && message.WParam.ToInt32() == StopHotkeyId) {
+        Close();
+        return;
+      }
+      base.WndProc(ref message);
+    }
+
+    [DllImport("user32.dll", SetLastError = true)] private static extern bool RegisterHotKey(IntPtr handle, int id, uint modifiers, uint key);
+    [DllImport("user32.dll", SetLastError = true)] private static extern bool UnregisterHotKey(IntPtr handle, int id);
+
+    private void RefreshTargetBounds() {
+      if (Desktop.IsWindowMinimized(targetWindow.ToInt32())) return;
+      int[] rect = Desktop.WindowBounds(targetWindow.ToInt32());
+      int width = Math.Max(1, rect[2] - rect[0]);
+      int height = Math.Max(1, rect[3] - rect[1]);
+      Rectangle targetBounds = new Rectangle(rect[0], rect[1], width, height);
+      if (Bounds != targetBounds) Bounds = targetBounds;
+    }
+
     private void TrackPointer() {
+      if (Desktop.IsWindowMinimized(targetWindow.ToInt32())) {
+        samples.Clear();
+        Invalidate();
+        return;
+      }
+      RefreshTargetBounds();
+      if (!Desktop.IsWindowActive(targetWindow.ToInt32())) {
+        samples.Clear();
+        Invalidate();
+        return;
+      }
       int[] cursor = Desktop.CursorPosition();
       PointF point = new PointF(cursor[0] - Bounds.Left, cursor[1] - Bounds.Top);
+      if (point.X < 0 || point.Y < 0 || point.X >= Bounds.Width || point.Y >= Bounds.Height) {
+        samples.Clear();
+        Invalidate();
+        return;
+      }
       if (samples.Count == 0 || Math.Abs(samples[samples.Count - 1].Position.X - point.X) + Math.Abs(samples[samples.Count - 1].Position.Y - point.Y) > 1.2f) {
         samples.Add(new Sample(point));
       }
@@ -105,25 +182,46 @@ namespace WpsAutomation {
           graphics.DrawPath(glow, path);
         }
         using (LinearGradientBrush brush = new LinearGradientBrush(points[0], points[points.Length - 1], Color.Blue, Color.Orange)) {
-          ColorBlend blend = new ColorBlend(4);
+          ColorBlend blend = new ColorBlend(5);
           blend.Colors = new Color[] {
-            Color.FromArgb(alpha / 5, 113, 155, 241),
-            Color.FromArgb(alpha, 160, 125, 231),
-            Color.FromArgb(alpha, 79, 195, 164),
-            Color.FromArgb(alpha / 4, 240, 151, 120)
+            Color.FromArgb(alpha / 5, 80, 168, 255),
+            Color.FromArgb(alpha, 155, 117, 220),
+            Color.FromArgb(alpha, 255, 119, 165),
+            Color.FromArgb(alpha, 112, 201, 126),
+            Color.FromArgb(alpha / 4, 255, 171, 91)
           };
-          blend.Positions = new float[] { 0f, 0.28f, 0.7f, 1f };
+          blend.Positions = new float[] { 0f, 0.24f, 0.49f, 0.74f, 1f };
           brush.InterpolationColors = blend;
           using (Pen stream = new Pen(brush, 5.2f)) {
             stream.StartCap = LineCap.Round; stream.EndCap = LineCap.Round; stream.LineJoin = LineJoin.Round;
             graphics.DrawPath(stream, path);
           }
         }
-        PointF tip = points[points.Length - 1];
-        using (SolidBrush sparkle = new SolidBrush(Color.FromArgb(alpha, 238, 164, 128))) {
-          graphics.FillEllipse(sparkle, tip.X - 3.5f, tip.Y - 3.5f, 7f, 7f);
+        for (int ghost = 0; ghost < CursorColors.Length; ghost++) {
+          int pointIndex = points.Length - 1 - ghost * 5;
+          if (pointIndex < 0) break;
+          double pointAge = (DateTime.UtcNow - samples[pointIndex].Time).TotalMilliseconds;
+          int cursorAlpha = Math.Max(0, Math.Min(240, (int)(240 * (1 - pointAge / 720))));
+          DrawCursor(graphics, points[pointIndex], CursorColors[ghost], cursorAlpha);
         }
       }
+    }
+
+    private static void DrawCursor(Graphics graphics, PointF position, Color color, int alpha) {
+      if (alpha <= 0) return;
+      PointF[] arrow = new PointF[] {
+        new PointF(0f, 0f), new PointF(0f, 21f), new PointF(5.5f, 15.5f),
+        new PointF(10f, 24f), new PointF(14f, 22f), new PointF(10f, 14f),
+        new PointF(18f, 13f)
+      };
+      GraphicsState state = graphics.Save();
+      graphics.TranslateTransform(position.X - 3f, position.Y - 3f);
+      using (SolidBrush fill = new SolidBrush(Color.FromArgb(alpha, color)))
+      using (Pen outline = new Pen(Color.FromArgb(Math.Min(255, alpha + 35), Color.White), 1.2f)) {
+        graphics.FillPolygon(fill, arrow);
+        graphics.DrawPolygon(outline, arrow);
+      }
+      graphics.Restore(state);
     }
 
     protected override void Dispose(bool disposing) {
@@ -260,7 +358,10 @@ try {
   $app.DisplayAlerts = 0
   $app.WindowState = 1
   $document = $app.Documents.Add()
-  $overlay = New-Object WpsAutomation.FlowOverlay
+  $windowHandle = [int]$app.ActiveWindow.Hwnd
+  $app.ActiveWindow.Activate()
+  [void][WpsAutomation.Desktop]::ActivateWindow($windowHandle)
+  $overlay = [WpsAutomation.FlowOverlay]::new($windowHandle)
   $overlay.Show()
   [System.Windows.Forms.Application]::DoEvents()
 
@@ -295,7 +396,10 @@ try {
 
   $document.SaveAs2($outputPath, 16)
   [System.Windows.Forms.Application]::DoEvents()
+  if (-not $overlay.StopHotkeyRegistered) { throw "无法注册效果关闭快捷键 Ctrl+Shift+F12。" }
   Write-Output "WPS 试卷已生成并保持打开：$outputPath"
+  Write-Output "彩色箭头流线效果会持续覆盖在 WPS 窗口；按 Ctrl+Shift+F12 关闭效果。"
+  [System.Windows.Forms.Application]::Run($overlay)
 } finally {
   if ($overlay -ne $null) {
     $overlay.Close()
