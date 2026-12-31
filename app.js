@@ -1,4 +1,4 @@
-const QUESTIONS = [
+const QUESTION_BANK = [
   {
     id: "q01", kind: "choice", topic: "细胞结构", points: 2,
     title: "在真核细胞中，下列细胞器与其主要功能对应正确的是",
@@ -105,13 +105,13 @@ const QUESTIONS = [
     explanation: "探究温度的影响时，温度是自变量；酶的种类、底物浓度、pH 和反应时间等应保持一致。"
   },
   {
-    id: "q16", kind: "written", topic: "光合作用", points: 12,
+    id: "q16", kind: "written", topic: "光合作用", points: 14,
     title: "某同学研究光照强度对植物叶片光合作用的影响。光合作用包含光反应和碳反应两个阶段。",
     context: "叶绿体类囊体薄膜上的色素吸收光能，水参与光反应；碳反应利用 CO₂ 合成有机物。请根据所学完成填空。",
     parts: [
       { id: "q16a", label: "光反应中，释放的氧气直接来自哪种物质？", points: 4, accepted: ["水", "H2O"], answer: "水（H₂O）", explanation: "光反应中水在光照下分解，释放氧气并产生还原氢。" },
-      { id: "q16b", label: "碳反应中，CO₂ 与哪种五碳化合物结合？", points: 4, accepted: ["核酮糖二磷酸", "RuBP", "五碳化合物"], answer: "核酮糖二磷酸（RuBP）", explanation: "CO₂ 与核酮糖二磷酸（RuBP）结合，形成两个三碳化合物。" },
-      { id: "q16c", label: "在其他条件不变、光照突然减弱后，短时间内叶绿体中 C₃ 含量如何变化？", points: 4, accepted: ["增加", "升高", "增多"], answer: "增加", explanation: "光反应减弱使 ATP 和 NADPH 供应减少，C₃ 还原受阻，而 CO₂ 固定短时间内仍可进行，因此 C₃ 增加。" }
+      { id: "q16b", label: "碳反应中，CO₂ 与哪种五碳化合物结合？", points: 5, accepted: ["核酮糖二磷酸", "RuBP", "五碳化合物"], answer: "核酮糖二磷酸（RuBP）", explanation: "CO₂ 与核酮糖二磷酸（RuBP）结合，形成两个三碳化合物。" },
+      { id: "q16c", label: "在其他条件不变、光照突然减弱后，短时间内叶绿体中 C₃ 含量如何变化？", points: 5, accepted: ["增加", "升高", "增多"], answer: "增加", explanation: "光反应减弱使 ATP 和 NADPH 供应减少，C₃ 还原受阻，而 CO₂ 固定短时间内仍可进行，因此 C₃ 增加。" }
     ]
   },
   {
@@ -145,14 +145,254 @@ const QUESTIONS = [
     ]
   },
   {
-    id: "q20", kind: "written", topic: "实验探究", points: 16,
+    id: "q20", kind: "written", topic: "实验探究", points: 14,
     title: "为探究不同光照强度对某植物幼苗净光合速率的影响，研究小组设计了水培实验。",
     context: "可调节光源强度并测量单位时间内培养液中溶解氧的变化。请写出实验设计中的关键要素。",
     parts: [
       { id: "q20a", label: "本实验的自变量是什么？", points: 4, accepted: ["光照强度", "光强"], answer: "光照强度", explanation: "实验中人为改变的因素是光照强度，即自变量。" },
       { id: "q20b", label: "若以溶解氧变化表征净光合速率，应将哪个测量量作为因变量？", points: 4, accepted: ["溶解氧变化量", "单位时间溶解氧变化量", "氧气释放量", "净光合速率"], answer: "单位时间溶解氧变化量", explanation: "因变量是随光照强度改变而测量的指标，可用单位时间溶解氧变化量表征净光合速率。" },
-      { id: "q20c", label: "除光照强度外，温度、CO₂ 浓度等条件应如何设置？", points: 4, accepted: ["保持相同", "相同", "保持一致", "一致"], answer: "保持相同", explanation: "控制无关变量，除自变量外的其他条件应保持相同，确保实验结果可比较。" },
-      { id: "q20d", label: "每种光照条件下应设置多少次及以上重复实验，以减小偶然误差？", points: 4, accepted: ["3", "三", "3次", "三次", "3次及以上", "三次及以上", "至少3次", "至少三次", "3次重复", "三次重复"], answer: "3 次及以上", explanation: "每个处理组设置多次重复，通常至少 3 次，有助于减小偶然误差并提高结果可靠性。" }
+      { id: "q20c", label: "除光照强度外，温度、CO₂ 浓度等条件应如何设置？", points: 3, accepted: ["保持相同", "相同", "保持一致", "一致"], answer: "保持相同", explanation: "控制无关变量，除自变量外的其他条件应保持相同，确保实验结果可比较。" },
+      { id: "q20d", label: "每种光照条件下应设置多少次及以上重复实验，以减小偶然误差？", points: 3, accepted: ["3", "三", "3次", "三次", "3次及以上", "三次及以上", "至少3次", "至少三次", "3次重复", "三次重复"], answer: "3 次及以上", explanation: "每个处理组设置多次重复，通常至少 3 次，有助于减小偶然误差并提高结果可靠性。" }
+    ]
+  },
+  {
+    id: "q21", kind: "choice", topic: "光合作用", points: 2,
+    title: "叶绿体中，吸收光能的色素主要分布在",
+    choices: ["叶绿体外膜", "类囊体薄膜", "叶绿体基质", "核膜"],
+    answer: 1,
+    explanation: "叶绿素和类胡萝卜素分布在类囊体薄膜上，吸收光能并参与光反应。"
+  },
+  {
+    id: "q22", kind: "choice", topic: "物质运输", points: 2,
+    title: "下列跨膜运输方式中，需要载体蛋白并消耗 ATP 的是",
+    choices: ["氧气扩散进入细胞", "水分子通过通道蛋白", "Na⁺/K⁺ 泵运输离子", "葡萄糖顺浓度梯度进入细胞"],
+    answer: 2,
+    explanation: "Na⁺/K⁺ 泵逆浓度梯度运输离子，属于主动运输，需要载体蛋白并消耗 ATP。"
+  },
+  {
+    id: "q23", kind: "choice", topic: "酶与代谢", points: 2,
+    title: "酶能够提高化学反应速率，主要是因为酶可以",
+    choices: ["降低化学反应的活化能", "增加反应物的总能量", "改变反应的平衡点", "使所有反应都不需要能量"],
+    answer: 0,
+    explanation: "酶通过降低反应所需的活化能提高反应速率，但不改变反应的平衡点。"
+  },
+  {
+    id: "q24", kind: "choice", topic: "光合作用", points: 2,
+    title: "光合作用光反应产生的 O₂ 主要来自",
+    choices: ["CO₂ 的分解", "H₂O 的光解", "葡萄糖的氧化", "叶绿素的分解"],
+    answer: 1,
+    explanation: "光反应中水在光照下分解，释放氧气并形成 NADPH。"
+  },
+  {
+    id: "q25", kind: "choice", topic: "细胞呼吸", points: 2,
+    title: "有氧呼吸和无氧呼吸的第一阶段共同发生在",
+    choices: ["线粒体基质", "线粒体内膜", "细胞质基质", "叶绿体基质"],
+    answer: 2,
+    explanation: "有氧呼吸和无氧呼吸的第一阶段都是糖酵解，发生在细胞质基质中。"
+  },
+  {
+    id: "q26", kind: "choice", topic: "细胞分裂", points: 2,
+    title: "某体细胞含有 8 条染色体，在有丝分裂中期该细胞的染色体数目是",
+    choices: ["8 条", "16 条", "4 条", "32 条"],
+    answer: 0,
+    explanation: "有丝分裂中期着丝粒尚未分裂，染色体数目仍为 8 条，每条染色体含两条姐妹染色单体。"
+  },
+  {
+    id: "q27", kind: "choice", topic: "减数分裂", points: 2,
+    title: "减数分裂过程中，同源染色体分离并分别进入子细胞发生在",
+    choices: ["减数第一次分裂前期", "减数第一次分裂中期", "减数第二次分裂后期", "减数第一次分裂后期"],
+    answer: 3,
+    explanation: "减数第一次分裂后期，同源染色体分离并移向细胞两极，非同源染色体自由组合。"
+  },
+  {
+    id: "q28", kind: "choice", topic: "遗传信息", points: 2,
+    title: "真核细胞中，翻译过程的主要场所是",
+    choices: ["细胞核", "核糖体", "高尔基体", "溶酶体"],
+    answer: 1,
+    explanation: "核糖体是翻译的场所，mRNA 上的密码子指导氨基酸依次连接形成多肽。"
+  },
+  {
+    id: "q29", kind: "choice", topic: "遗传信息", points: 2,
+    title: "在真核细胞中，DNA 上的遗传信息转录形成 RNA 时需要的主要酶是",
+    choices: ["DNA 连接酶", "限制性核酸内切酶", "逆转录酶", "RNA 聚合酶"],
+    answer: 3,
+    explanation: "RNA 聚合酶以 DNA 的一条链为模板，催化 RNA 的合成。"
+  },
+  {
+    id: "q30", kind: "choice", topic: "遗传规律", points: 2,
+    title: "基因型为 Aa 的个体产生 A 和 a 两种配子的比例通常为",
+    choices: ["1∶1", "3∶1", "1∶2∶1", "2∶1"],
+    answer: 0,
+    explanation: "减数分裂形成配子时，等位基因随同源染色体分离，A 和 a 配子比例为 1∶1。"
+  },
+  {
+    id: "q31", kind: "choice", topic: "遗传规律", points: 2,
+    title: "基因型为 Aa 的个体与 aa 个体杂交，后代显性性状与隐性性状的比例为",
+    choices: ["3∶1", "1∶1", "1∶2∶1", "全为显性"],
+    answer: 1,
+    explanation: "Aa 产生 A 和 a 两种比例相等的配子，aa 只产生 a 配子，后代性状比为 1∶1。"
+  },
+  {
+    id: "q32", kind: "choice", topic: "伴性遗传", points: 2,
+    title: "红绿色盲为伴 X 染色体隐性遗传。色盲男性与基因型正常的纯合女性婚配，后代中",
+    choices: ["所有儿子均色盲", "所有女儿均色盲", "所有儿子和女儿均正常", "女儿均为携带者，儿子均正常"],
+    answer: 3,
+    explanation: "父亲将 Y 染色体传给儿子、携带色盲基因的 X 染色体传给女儿；母亲提供正常 X，因此儿子正常、女儿为携带者。"
+  },
+  {
+    id: "q33", kind: "choice", topic: "生物进化", points: 2,
+    title: "现代生物进化理论中，自然选择直接作用于",
+    choices: ["种群的基因频率", "个体的表现型", "生物的全部基因", "物种形成的结果"],
+    answer: 1,
+    explanation: "自然选择直接作用于个体的表现型，进而导致种群基因频率定向改变。"
+  },
+  {
+    id: "q34", kind: "choice", topic: "生态系统", points: 2,
+    title: "豆科植物根瘤中的根瘤菌能够将大气中的 N₂ 转化为含氮化合物，这一过程称为",
+    choices: ["生物固氮", "硝化作用", "反硝化作用", "氨化作用"],
+    answer: 0,
+    explanation: "根瘤菌等固氮微生物将大气中的氮转化为生物可以利用的含氮化合物，称为生物固氮。"
+  },
+  {
+    id: "q35", kind: "choice", topic: "生态系统", points: 2,
+    title: "在一个相对稳定的生态系统中，碳元素从无机环境进入生物群落主要依靠",
+    choices: ["分解作用", "呼吸作用", "光合作用", "蒸腾作用"],
+    answer: 2,
+    explanation: "生产者通过光合作用固定 CO₂，使碳元素从无机环境进入生物群落。"
+  },
+  {
+    id: "q36", kind: "choice", topic: "稳态调节", points: 2,
+    title: "健康人体血糖浓度升高时，机体通常会",
+    choices: ["减少胰岛素分泌", "增加胰岛素分泌以促进血糖降低", "增加胰高血糖素分泌", "停止细胞摄取葡萄糖"],
+    answer: 1,
+    explanation: "血糖升高可刺激胰岛 B 细胞分泌胰岛素，促进组织细胞摄取和利用葡萄糖，使血糖下降。"
+  },
+  {
+    id: "q37", kind: "choice", topic: "植物激素", points: 2,
+    title: "植物根对生长素较敏感。较高浓度生长素对根生长的作用通常是",
+    choices: ["促进作用更强", "抑制作用", "没有任何作用", "只促进细胞分裂"],
+    answer: 1,
+    explanation: "生长素的作用具有两重性，较高浓度通常抑制根的生长，较低浓度可促进生长。"
+  },
+  {
+    id: "q38", kind: "choice", topic: "植物生命活动调节", points: 2,
+    title: "植物感受昼夜长短变化并调节开花的现象称为",
+    choices: ["向光性", "顶端优势", "光周期现象", "根的向地性"],
+    answer: 2,
+    explanation: "植物通过感受昼夜长短变化调节开花，称为光周期现象。"
+  },
+  {
+    id: "q39", kind: "choice", topic: "免疫调节", points: 2,
+    title: "接种疫苗后，机体能够在再次接触相同抗原时更快产生免疫应答，主要与哪类细胞有关？",
+    choices: ["吞噬细胞", "记忆细胞", "红细胞", "浆细胞本身长期存活"],
+    answer: 1,
+    explanation: "初次免疫后形成的记忆细胞可长期存在，再次遇到相同抗原时能迅速增殖分化。"
+  },
+  {
+    id: "q40", kind: "choice", topic: "生物技术", points: 2,
+    title: "PCR 扩增 DNA 时，使双链 DNA 解开成单链的关键步骤是",
+    choices: ["延伸", "退火", "连接", "变性"],
+    answer: 3,
+    explanation: "PCR 的变性步骤通过高温使 DNA 双链解开，退火时引物与模板结合，延伸时 DNA 聚合酶合成新链。"
+  },
+  {
+    id: "q41", kind: "written", topic: "酶与代谢", points: 14,
+    title: "研究人员测定某种蛋白酶在不同温度下的催化效果，结果显示 37℃ 时反应速率最高。",
+    context: "实验过程中，除温度外，酶浓度、底物浓度和反应时间均保持一致。",
+    parts: [
+      { id: "q41a", label: "本实验研究的自变量是什么？", points: 4, accepted: ["温度"], answer: "温度", explanation: "实验中被主动改变的因素是温度。" },
+      { id: "q41b", label: "该酶在实验条件下的最适温度约为多少？", points: 4, accepted: ["37", "37℃", "37摄氏度"], answer: "37℃", explanation: "题干中 37℃ 时反应速率最高，因此该组实验范围内的最适温度约为 37℃。" },
+      { id: "q41c", label: "若温度过高导致反应速率下降，通常是酶的什么性质发生了变化？", points: 6, accepted: ["空间结构被破坏", "空间结构改变", "酶变性", "酶的空间结构被破坏"], answer: "酶的空间结构被破坏", explanation: "高温可破坏酶的空间结构，使活性部位改变，酶活性降低甚至丧失。" }
+    ]
+  },
+  {
+    id: "q42", kind: "written", topic: "细胞呼吸", points: 14,
+    title: "细胞呼吸为生命活动提供能量，不同条件下有氧呼吸和无氧呼吸的产物有所不同。",
+    context: "酵母菌既可以进行有氧呼吸，也可以在缺氧条件下进行无氧呼吸。",
+    parts: [
+      { id: "q42a", label: "有氧呼吸和无氧呼吸的第一阶段都发生在细胞的哪个部位？", points: 4, accepted: ["细胞质基质", "细胞质"], answer: "细胞质基质", explanation: "两种呼吸方式的第一阶段都是糖酵解，发生在细胞质基质中。" },
+      { id: "q42b", label: "有氧呼吸过程中，最终接受电子并形成水的物质是什么？", points: 4, accepted: ["氧气", "O2"], answer: "氧气（O₂）", explanation: "氧气是有氧呼吸电子传递链中的最终电子受体，与电子和 H⁺ 结合形成水。" },
+      { id: "q42c", label: "酵母菌缺氧时进行无氧呼吸，产生的两种主要产物是什么？", points: 6, accepted: ["酒精和二氧化碳", "乙醇和二氧化碳"], answer: "酒精和二氧化碳", explanation: "酵母菌无氧呼吸产生酒精和二氧化碳，同时释放少量能量。" }
+    ]
+  },
+  {
+    id: "q43", kind: "written", topic: "减数分裂", points: 14,
+    title: "减数分裂使生殖细胞中的染色体数目减半，并通过基因分离形成不同类型的配子。",
+    context: "某生物体细胞的基因型为 Aa，且 A、a 位于一对同源染色体上。",
+    parts: [
+      { id: "q43a", label: "A 和 a 这对等位基因位于哪类染色体上？", points: 4, accepted: ["同源染色体", "一对同源染色体"], answer: "一对同源染色体", explanation: "等位基因位于一对同源染色体的相同位置上。" },
+      { id: "q43b", label: "减数分裂过程中，细胞连续分裂几次？", points: 4, accepted: ["2", "两次", "二次"], answer: "两次", explanation: "减数分裂包含减数第一次分裂和减数第二次分裂，细胞连续分裂两次。" },
+      { id: "q43c", label: "该个体形成的 A 型配子与 a 型配子的比例是多少？", points: 6, accepted: ["1:1", "1比1", "1/1"], answer: "1∶1", explanation: "减数分裂时等位基因随同源染色体分离，A 型和 a 型配子通常各占一半。" }
+    ]
+  },
+  {
+    id: "q44", kind: "written", topic: "遗传信息", points: 14,
+    title: "基因表达包括转录和翻译两个主要过程，遗传信息由 DNA 传递到蛋白质。",
+    context: "真核细胞中，DNA 主要位于细胞核，蛋白质合成需要 mRNA、tRNA 和核糖体参与。",
+    parts: [
+      { id: "q44a", label: "以 DNA 为模板合成 RNA 的过程称为什么？", points: 4, accepted: ["转录"], answer: "转录", explanation: "以 DNA 的一条链为模板合成 RNA 的过程称为转录。" },
+      { id: "q44b", label: "以 mRNA 为模板合成多肽的过程称为什么？", points: 4, accepted: ["翻译"], answer: "翻译", explanation: "核糖体读取 mRNA 上的密码子并连接氨基酸，该过程称为翻译。" },
+      { id: "q44c", label: "tRNA 在翻译过程中主要承担什么作用？", points: 6, accepted: ["转运氨基酸", "运输氨基酸", "携带氨基酸"], answer: "识别密码子并转运氨基酸", explanation: "tRNA 上的反密码子可与 mRNA 密码子配对，并将相应氨基酸运送到核糖体。" }
+    ]
+  },
+  {
+    id: "q45", kind: "written", topic: "生态系统", points: 14,
+    title: "某森林生态系统中，绿色植物、昆虫、鸟类和土壤微生物共同构成复杂的食物网。",
+    context: "生态系统通过能量流动、物质循环和信息传递维持相对稳定。",
+    parts: [
+      { id: "q45a", label: "生态系统中的绿色植物属于哪种成分？", points: 4, accepted: ["生产者"], answer: "生产者", explanation: "绿色植物能够通过光合作用制造有机物，是生态系统中的生产者。" },
+      { id: "q45b", label: "食物链中能量流动的方向通常是单向还是循环？", points: 4, accepted: ["单向", "单向流动"], answer: "单向流动", explanation: "能量沿食物链单向流动，不能循环利用。" },
+      { id: "q45c", label: "土壤微生物分解枯枝落叶，对生态系统的物质循环有什么作用？", points: 6, accepted: ["将有机物分解为无机物", "把有机物分解为无机物", "促进物质循环"], answer: "将有机物分解为无机物，促进物质循环", explanation: "分解者将有机物转化为无机物，使物质能够再次被生产者利用。" }
+    ]
+  },
+  {
+    id: "q46", kind: "written", topic: "稳态调节", points: 14,
+    title: "人体通过神经—体液调节维持内环境相对稳定，血糖调节是其中的典型例子。",
+    context: "进食后血糖升高，胰岛素分泌增加；运动或饥饿时，胰高血糖素分泌增加。",
+    parts: [
+      { id: "q46a", label: "血糖升高时，主要由胰岛哪类细胞分泌胰岛素？", points: 4, accepted: ["胰岛B细胞", "B细胞", "胰岛β细胞"], answer: "胰岛 B 细胞", explanation: "胰岛 B 细胞能够感受血糖变化并分泌胰岛素。" },
+      { id: "q46b", label: "胰岛素对血糖浓度的总体作用是升高还是降低？", points: 4, accepted: ["降低", "使血糖降低"], answer: "降低", explanation: "胰岛素促进组织细胞摄取和利用葡萄糖，并促进合成糖原，使血糖降低。" },
+      { id: "q46c", label: "血糖调节中的负反馈有助于将血糖维持在什么状态？", points: 6, accepted: ["相对稳定", "正常范围", "相对稳定状态"], answer: "相对稳定", explanation: "负反馈调节可减弱偏离，帮助血糖浓度维持在相对稳定的范围内。" }
+    ]
+  },
+  {
+    id: "q47", kind: "written", topic: "免疫调节", points: 14,
+    title: "接种疫苗可使机体在初次接触抗原后形成免疫记忆，提高再次感染时的防御能力。",
+    context: "疫苗通常包含经过处理的病原体成分或相关抗原，能够诱导特异性免疫应答。",
+    parts: [
+      { id: "q47a", label: "疫苗中的抗原可诱导机体产生哪一类特异性免疫应答？", points: 4, accepted: ["特异性免疫", "特异性免疫应答"], answer: "特异性免疫应答", explanation: "疫苗抗原可被免疫系统识别，诱导针对该抗原的特异性免疫应答。" },
+      { id: "q47b", label: "初次免疫后，能够长期保留并识别相同抗原的细胞统称为什么？", points: 4, accepted: ["记忆细胞", "记忆B细胞和记忆T细胞", "记忆B细胞"], answer: "记忆细胞", explanation: "记忆 B 细胞和记忆 T 细胞能够在体内长期存在。" },
+      { id: "q47c", label: "再次接触相同抗原时，记忆细胞使免疫应答在速度和强度上发生什么变化？", points: 6, accepted: ["更快更强", "更快、更强", "速度更快强度更大", "更迅速更强烈"], answer: "更快、更强", explanation: "记忆细胞可迅速增殖分化，产生更快、更强的二次免疫应答。" }
+    ]
+  },
+  {
+    id: "q48", kind: "written", topic: "植物激素", points: 14,
+    title: "植物激素通过调节细胞分裂、伸长和分化等过程，影响植物生长发育。",
+    context: "生长素、赤霉素和乙烯等激素在不同器官和发育阶段具有不同作用。",
+    parts: [
+      { id: "q48a", label: "植物茎在单侧光照射下，生长素较多的一侧通常是向光侧还是背光侧？", points: 4, accepted: ["背光侧"], answer: "背光侧", explanation: "单侧光会引起生长素向背光侧运输和分布。" },
+      { id: "q48b", label: "能够促进果实成熟的植物激素是哪一种？", points: 4, accepted: ["乙烯"], answer: "乙烯", explanation: "乙烯可促进果实成熟，也参与植物衰老等过程。" },
+      { id: "q48c", label: "赤霉素对植物生长发育的两种典型促进作用是什么？", points: 6, accepted: ["促进茎伸长和种子萌发", "促进茎秆伸长和种子萌发", "促进细胞伸长和种子萌发"], answer: "促进茎伸长和种子萌发", explanation: "赤霉素可促进茎秆伸长，也能促进种子萌发和果实发育。" }
+    ]
+  },
+  {
+    id: "q49", kind: "written", topic: "生物技术", points: 14,
+    title: "基因工程可将目的基因导入受体细胞，使其表达并获得所需性状或产物。",
+    context: "常见基因工程操作涉及目的基因获取、载体构建、导入受体细胞和筛选表达。",
+    parts: [
+      { id: "q49a", label: "能够识别特定 DNA 序列并切割 DNA 的工具酶是什么？", points: 4, accepted: ["限制性核酸内切酶", "限制酶", "限制性内切核酸酶"], answer: "限制性核酸内切酶", explanation: "限制性核酸内切酶可识别特定核苷酸序列并切割 DNA。" },
+      { id: "q49b", label: "基因工程中常用的环状 DNA 运载工具是什么？", points: 4, accepted: ["质粒"], answer: "质粒", explanation: "质粒是常用的载体，能够携带目的基因进入受体细胞。" },
+      { id: "q49c", label: "将胰岛素基因导入大肠杆菌后，可利用大肠杆菌完成哪项生产任务？", points: 6, accepted: ["生产胰岛素", "表达并生产胰岛素", "合成胰岛素"], answer: "表达并生产胰岛素", explanation: "目的基因在受体细胞中表达后，可利用微生物规模化生产相应蛋白质。" }
+    ]
+  },
+  {
+    id: "q50", kind: "written", topic: "实验探究", points: 14,
+    title: "某小组探究不同 pH 对过氧化氢酶活性的影响，以单位时间产生的氧气量作为观测指标。",
+    context: "实验组设置多个 pH 梯度，并使用相同浓度的酶液和过氧化氢溶液。",
+    parts: [
+      { id: "q50a", label: "本实验的自变量是什么？", points: 4, accepted: ["pH", "酸碱度"], answer: "pH", explanation: "实验中改变的因素是溶液的 pH，即自变量。" },
+      { id: "q50b", label: "本实验用于比较酶活性的因变量是什么？", points: 4, accepted: ["单位时间产生的氧气量", "氧气产生速率", "氧气产生量"], answer: "单位时间产生的氧气量", explanation: "因变量是随 pH 改变而测量的指标，可用单位时间产生的氧气量表示。" },
+      { id: "q50c", label: "每个 pH 条件设置多组重复后，应如何汇总数据以减小偶然误差？", points: 6, accepted: ["计算平均值", "求平均值", "重复实验并计算平均值", "重复实验取平均值"], answer: "重复实验并计算平均值", explanation: "多次重复并计算平均值可减小偶然误差，提高实验结果的可靠性。" }
     ]
   }
 ];
@@ -160,22 +400,50 @@ const QUESTIONS = [
 const STORAGE_KEY = "bio-study-state-v1";
 const EXAM_SECONDS = 75 * 60;
 const LETTERS = ["A", "B", "C", "D"];
-const TRAIL_COLORS = ["#c7ef8a", "#83e2bd", "#f0a18b", "#b7a8ee"];
-const TOTAL_POINTS = QUESTIONS.reduce((sum, question) => sum + question.points, 0);
-const CHOICE_QUESTIONS = QUESTIONS.filter((question) => question.kind === "choice");
-const WRITTEN_QUESTIONS = QUESTIONS.filter((question) => question.kind === "written");
+const TRAIL_COLORS = ["#88a9f2", "#f19c82", "#c08add", "#91c875"];
+const TOTAL_POINTS = 100;
+const DEFAULT_EXAM_IDS = Array.from({ length: 20 }, (_, index) => `q${String(index + 1).padStart(2, "0")}`);
+let QUESTIONS = [];
+let CHOICE_QUESTIONS = [];
+let WRITTEN_QUESTIONS = [];
 let cursorCanvas = null;
 let cursorContext = null;
-let cursorParticles = [];
+let cursorPoints = [];
 let cursorFrame = 0;
-let previousPointer = null;
 
 function assertExamConfiguration() {
   const writtenPoints = WRITTEN_QUESTIONS.reduce((sum, question) => sum + question.parts.reduce((partSum, part) => partSum + part.points, 0), 0);
   const choicePoints = CHOICE_QUESTIONS.reduce((sum, question) => sum + question.points, 0);
-  if (TOTAL_POINTS !== 100 || CHOICE_QUESTIONS.length !== 15 || choicePoints !== 30 || WRITTEN_QUESTIONS.length !== 5 || writtenPoints !== 70) {
+  const uniqueIds = new Set(QUESTIONS.map((question) => question.id));
+  const availableChoices = QUESTION_BANK.filter((question) => question.kind === "choice").length;
+  const availableWritten = QUESTION_BANK.filter((question) => question.kind === "written").length;
+  if (TOTAL_POINTS !== 100 || uniqueIds.size !== 20 || CHOICE_QUESTIONS.length !== 15 || choicePoints !== 30 || WRITTEN_QUESTIONS.length !== 5 || writtenPoints !== 70 || availableChoices < 15 || availableWritten < 5) {
     throw new Error("试卷配置异常：应为 15 道单选题 30 分、5 道综合题 70 分，总分 100 分。");
   }
+}
+
+function configureExamQuestions(questionIds) {
+  const selected = questionIds.map((id) => QUESTION_BANK.find((question) => question.id === id));
+  if (selected.length !== 20 || selected.some((question) => !question)) throw new Error("试卷题目记录无效。");
+  QUESTIONS = selected;
+  CHOICE_QUESTIONS = QUESTIONS.filter((question) => question.kind === "choice");
+  WRITTEN_QUESTIONS = QUESTIONS.filter((question) => question.kind === "written");
+  assertExamConfiguration();
+}
+
+function shuffle(items) {
+  const shuffled = items.slice();
+  for (let index = shuffled.length - 1; index > 0; index -= 1) {
+    const swapIndex = Math.floor(Math.random() * (index + 1));
+    [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
+  }
+  return shuffled;
+}
+
+function selectRandomQuestionIds() {
+  const choices = shuffle(QUESTION_BANK.filter((question) => question.kind === "choice")).slice(0, 15);
+  const written = shuffle(QUESTION_BANK.filter((question) => question.kind === "written")).slice(0, 5);
+  return [...choices, ...written].map((question) => question.id);
 }
 
 function createInitialState() {
@@ -199,13 +467,16 @@ function loadState() {
     if (!saved || saved.version !== 1 || !Array.isArray(saved.wrongIds) || typeof saved.stats !== "object") {
       throw new Error("保存的学习记录格式无效。");
     }
+    if (saved.exam && Array.isArray(saved.exam.questionIds) && (saved.exam.questionIds.length !== 20 || new Set(saved.exam.questionIds).size !== 20 || saved.exam.questionIds.some((id) => !QUESTION_BANK.some((question) => question.id === id)))) {
+      throw new Error("保存的试卷题目记录无效。");
+    }
     const initial = createInitialState();
     return {
       ...initial,
       ...saved,
       stats: { ...initial.stats, ...saved.stats },
       mistakes: saved.mistakes && typeof saved.mistakes === "object" ? saved.mistakes : {},
-      wrongIds: saved.wrongIds.filter((id) => QUESTIONS.some((question) => question.id === id))
+      wrongIds: saved.wrongIds.filter((id) => QUESTION_BANK.some((question) => question.id === id))
     };
   } catch (error) {
     storageIssue = `读取本地学习记录失败：${error.message}`;
@@ -216,6 +487,17 @@ function loadState() {
 let state = loadState();
 let currentView = "home";
 let toastTimer = 0;
+let stateMigrationRequired = false;
+
+if (state.exam) {
+  if (!Array.isArray(state.exam.questionIds)) {
+    state.exam.questionIds = DEFAULT_EXAM_IDS;
+    stateMigrationRequired = true;
+  }
+  configureExamQuestions(state.exam.questionIds);
+} else {
+  configureExamQuestions(DEFAULT_EXAM_IDS);
+}
 
 function persist() {
   try {
@@ -240,11 +522,12 @@ function normalized(value) {
 }
 
 function getQuestion(id) {
-  return QUESTIONS.find((question) => question.id === id);
+  return QUESTION_BANK.find((question) => question.id === id);
 }
 
 function getQuestionAnswer(answerMap, question) {
-  return answerMap && answerMap[question.id] ? answerMap[question.id] : {};
+  if (!answerMap || !Object.prototype.hasOwnProperty.call(answerMap, question.id)) return {};
+  return answerMap[question.id];
 }
 
 function isPartCorrect(value, part) {
@@ -290,11 +573,14 @@ function gradeExam(answerMap) {
 
 function startExam() {
   if (state.exam && !state.exam.submitted) {
+    configureExamQuestions(state.exam.questionIds);
     currentView = "exam";
     render();
     return;
   }
-  state.exam = { answers: {}, flags: [], startedAt: Date.now(), submitted: false, result: null };
+  const questionIds = selectRandomQuestionIds();
+  configureExamQuestions(questionIds);
+  state.exam = { questionIds, answers: {}, flags: [], startedAt: Date.now(), submitted: false, result: null };
   state.practice = null;
   persist();
   currentView = "exam";
@@ -453,7 +739,7 @@ function renderHome() {
           <p class="hero-description">从细胞到生态，从概念理解到实验探究。用一张张完整的模拟卷，找到薄弱点，把每次练习变成进步。</p>
           <div class="hero-actions">
             <button class="button button-primary" data-action="start-exam">${continuation ? "继续上次答题" : "开始 100 分模拟"}<span aria-hidden="true">→</span></button>
-            <span class="hero-note">75 分钟 · 20 道题 · 自动整理错题</span>
+            <span class="hero-note">${QUESTION_BANK.length} 道题库随机组题 · 75 分钟 · 自动整理错题</span>
           </div>
         </div>
         <div class="hero-art" aria-hidden="true">
@@ -573,7 +859,7 @@ function renderExam() {
     flagged: state.exam.flags.includes(question.id)
   })).join("");
   return `<main class="page-width">
-    <div class="page-head-row"><div><div class="eyebrow">JIANGSU MOCK EXAM · 100 POINTS</div><h1 class="page-heading">${submitted ? "本次模拟成绩" : "江苏生物 · 综合模拟卷"}</h1><p class="page-intro">${submitted ? "查看每题解析，错题已自动加入复习清单。" : "共 20 题 · 单选题 30 分 · 综合题 70 分 · 建议用时 75 分钟"}</p></div><button class="button button-secondary" data-view="home">返回总览</button></div>
+    <div class="page-head-row"><div><div class="eyebrow">JIANGSU MOCK EXAM · 100 POINTS</div><h1 class="page-heading">${submitted ? "本次模拟成绩" : "江苏生物 · 综合模拟卷"}</h1><p class="page-intro">${submitted ? "查看每题解析，错题已自动加入复习清单。" : `从 ${QUESTION_BANK.length} 道题库随机抽取 20 题 · 单选题 30 分 · 综合题 70 分 · 建议用时 75 分钟`}</p></div><button class="button button-secondary" data-view="home">返回总览</button></div>
     ${submitted ? `<div class="submitted-banner"><div><div class="submitted-score">${result.score}<small style="font-size:13px"> / 100 分</small></div><div class="submitted-copy">答对 ${result.correctItems} / ${result.totalItems} 个评分点 · 本次用时 ${formatTime(state.exam.elapsedSeconds || 0)}</div></div><button class="button button-primary" data-action="start-exam">再做一套</button></div>` : ""}
     <div class="exam-layout">
       <div class="exam-content">
@@ -791,87 +1077,65 @@ function resizeCursorCanvas() {
 function drawCursorTrail() {
   cursorFrame = 0;
   if (!cursorCanvas || !cursorContext) return;
-  const context = cursorContext;
-  context.clearRect(0, 0, window.innerWidth, window.innerHeight);
-  context.globalCompositeOperation = "lighter";
+  const now = performance.now();
+  cursorContext.clearRect(0, 0, window.innerWidth, window.innerHeight);
+  cursorPoints = cursorPoints.filter((point) => now - point.time < 560);
 
-  cursorParticles = cursorParticles.filter((particle) => particle.age < particle.life);
-  cursorParticles.forEach((particle) => {
-    particle.age += 1;
-    particle.x += particle.vx;
-    particle.y += particle.vy;
-    particle.vx *= 0.985;
-    particle.vy *= 0.985;
-    const opacity = 1 - particle.age / particle.life;
-    const radius = particle.size * opacity;
-
-    context.globalAlpha = opacity;
-    context.fillStyle = particle.color;
-    context.shadowColor = particle.color;
-    context.shadowBlur = 13 * opacity;
-    context.beginPath();
-    context.arc(particle.x, particle.y, Math.max(0.35, radius), 0, Math.PI * 2);
-    context.fill();
-
-    context.globalAlpha = opacity * 0.72;
-    context.lineWidth = 0.7;
-    context.beginPath();
-    context.moveTo(particle.x - radius * 2.5, particle.y);
-    context.lineTo(particle.x + radius * 2.5, particle.y);
-    context.moveTo(particle.x, particle.y - radius * 2.5);
-    context.lineTo(particle.x, particle.y + radius * 2.5);
-    context.strokeStyle = particle.color;
-    context.stroke();
-  });
-
-  context.globalAlpha = 1;
-  context.shadowBlur = 0;
-  context.globalCompositeOperation = "source-over";
-  if (cursorParticles.length) cursorFrame = window.requestAnimationFrame(drawCursorTrail);
-}
-
-function addCursorTrail(event) {
-  if (event.pointerType === "touch" || window.matchMedia("(prefers-reduced-motion: reduce)").matches || window.matchMedia("(pointer: coarse)").matches) return;
-  const point = { x: event.clientX, y: event.clientY };
-  const start = previousPointer || point;
-  const distance = Math.hypot(point.x - start.x, point.y - start.y);
-  const count = Math.max(1, Math.min(4, Math.ceil(distance / 12)));
-
-  for (let index = 0; index < count; index += 1) {
-    const progress = (index + 1) / count;
-    cursorParticles.push({
-      x: start.x + (point.x - start.x) * progress + (Math.random() - 0.5) * 5,
-      y: start.y + (point.y - start.y) * progress + (Math.random() - 0.5) * 5,
-      vx: (Math.random() - 0.5) * 0.8,
-      vy: -0.25 - Math.random() * 0.75,
-      size: 1.4 + Math.random() * 2.1,
-      age: 0,
-      life: 30 + Math.random() * 24,
-      color: TRAIL_COLORS[Math.floor(Math.random() * TRAIL_COLORS.length)]
-    });
+  for (let index = 1; index < cursorPoints.length; index += 1) {
+    const point = cursorPoints[index];
+    const opacity = (1 - (now - point.time) / 560) * 0.72;
+    cursorContext.globalAlpha = opacity;
+    cursorContext.strokeStyle = point.color;
+    cursorContext.lineWidth = 4 * opacity + 0.6;
+    cursorContext.lineCap = "round";
+    cursorContext.lineJoin = "round";
+    cursorContext.shadowColor = point.color;
+    cursorContext.shadowBlur = 12 * opacity;
+    cursorContext.beginPath();
+    cursorContext.moveTo(cursorPoints[index - 1].x, cursorPoints[index - 1].y);
+    cursorContext.lineTo(point.x, point.y);
+    cursorContext.stroke();
   }
 
-  if (cursorParticles.length > 110) cursorParticles.splice(0, cursorParticles.length - 110);
-  previousPointer = point;
-  if (!cursorFrame) cursorFrame = window.requestAnimationFrame(drawCursorTrail);
+  cursorContext.globalAlpha = 1;
+  cursorContext.shadowBlur = 0;
+  if (cursorPoints.length > 1) cursorFrame = window.requestAnimationFrame(drawCursorTrail);
 }
 
-function initCursorTrail() {
+function initCursorGlow() {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || window.matchMedia("(pointer: coarse)").matches) return;
+  const glow = document.getElementById("cursor-glow");
   cursorCanvas = document.getElementById("cursor-trail");
   cursorContext = cursorCanvas ? cursorCanvas.getContext("2d") : null;
-  if (!cursorCanvas || !cursorContext) return;
+  if (!glow) return;
   resizeCursorCanvas();
   window.addEventListener("resize", resizeCursorCanvas, { passive: true });
-  window.addEventListener("pointermove", addCursorTrail, { passive: true });
-  document.documentElement.addEventListener("pointerleave", () => { previousPointer = null; });
-  window.addEventListener("blur", () => {
-    previousPointer = null;
-    cursorParticles = [];
+  window.addEventListener("pointermove", (event) => {
+    if (event.pointerType === "touch") return;
+    glow.style.setProperty("--pointer-x", `${event.clientX}px`);
+    glow.style.setProperty("--pointer-y", `${event.clientY}px`);
+    glow.classList.add("is-visible");
+    if (!cursorContext) return;
+    const previous = cursorPoints[cursorPoints.length - 1];
+    if (previous && Math.hypot(event.clientX - previous.x, event.clientY - previous.y) < 3) return;
+    cursorPoints.push({
+      x: event.clientX,
+      y: event.clientY,
+      time: performance.now(),
+      color: TRAIL_COLORS[Math.floor(Math.random() * TRAIL_COLORS.length)]
+    });
+    if (cursorPoints.length > 90) cursorPoints.splice(0, cursorPoints.length - 90);
+    if (!cursorFrame) cursorFrame = window.requestAnimationFrame(drawCursorTrail);
+  }, { passive: true });
+  const clearTrail = () => {
+    glow.classList.remove("is-visible");
+    cursorPoints = [];
     if (cursorFrame) window.cancelAnimationFrame(cursorFrame);
     cursorFrame = 0;
-    cursorContext.clearRect(0, 0, window.innerWidth, window.innerHeight);
-  });
+    if (cursorContext) cursorContext.clearRect(0, 0, window.innerWidth, window.innerHeight);
+  };
+  document.documentElement.addEventListener("pointerleave", clearTrail);
+  window.addEventListener("blur", clearTrail);
 }
 
 function init() {
@@ -885,8 +1149,12 @@ function init() {
   app.addEventListener("click", handleClick);
   app.addEventListener("input", handleAnswerEvent);
   app.addEventListener("change", handleAnswerEvent);
-  initCursorTrail();
+  initCursorGlow();
   render();
+  if (stateMigrationRequired) {
+    stateMigrationRequired = false;
+    persist();
+  }
   if (storageIssue) showToast(storageIssue, true);
 }
 
