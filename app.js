@@ -345,9 +345,9 @@ function renderApp() {
         </label>
         <div class="control-actions">
           <button class="button button-quiet" id="regenerate">只换试卷预览</button>
-          <button class="button button-primary" id="generate-docx">生成并下载 WPS 试卷 <span>.docx</span></button>
+          <button class="button button-primary" id="generate-docx">生成并下载试卷 <span>.docx</span></button>
         </div>
-        <p class="download-hint">网页不能直接启动本机 WPS。要在 WPS 窗口中自动输入并显示彩色箭头流线，请下载并解压启动包，双击“运行WPS试卷.bat”（支持数学、生物）。WPS 自动切到前台后，在 WPS 窗口内移动鼠标即可看到拖尾；按 Ctrl+Shift+F12 关闭效果。</p>
+        <p class="download-hint">网页里的生成按钮只会下载可编辑的 .docx，浏览器不能自动启动本机 WPS。要自动打开 WPS 并显示彩色箭头流线，请下载并解压启动包，双击“运行WPS试卷.bat”（支持数学、生物）。WPS 自动切到前台后，在 WPS 窗口内移动鼠标即可看到拖尾；按 Ctrl+Shift+F12 关闭效果。</p>
         <a class="script-download" href="wps-flow-generator-v2.zip" download>下载 WPS 启动包（.zip）↗</a>
         ${currentDocxUrl ? `<a class="download-again" href="${escapeHtml(currentDocxUrl)}" download="${escapeHtml(currentDocxName)}">重新下载刚生成的 ${escapeHtml(currentDocxName)} ↗</a>` : ""}
       </section>
