@@ -1,7 +1,6 @@
 const STORAGE_KEY = "study-paper-generator-v1";
 const SUBJECTS = ["数学", "语文", "英语", "物理", "化学", "生物"];
 const DEFAULT_SUBJECT = "数学";
-const TRAIL_COLORS = ["#6d9cff", "#ef8f73", "#a77be8", "#7fc86c"];
 const QUESTION_BANK = {
   数学: {
     choice: [
@@ -346,7 +345,7 @@ function renderApp() {
       </section>
       <section class="preview-head"><div><div class="eyebrow">02 / PREVIEW</div><h2>自动生成的试卷</h2></div><div class="preview-badges"><span>${paper ? escapeHtml(paper.subject) : "待生成"}</span><span>${state.generatedCount} 次生成</span></div></section>
       <div id="paper-preview" class="paper-preview">${paper ? renderPaper(paper) : `<div class="loading-paper"><span class="loading-orbit"></span><p>正在自动生成试卷…</p></div>`}</div>
-      <footer class="site-footer"><span>题目随机抽取 · 试卷自动排版 · 不包含答案和成绩</span><span>鼠标彩光轨迹已启用</span></footer>
+      <footer class="site-footer"><span>题目随机抽取 · 试卷自动排版 · 不包含答案和成绩</span><span>鼠标旋转光环已启用</span></footer>
     </main>
   </div>`;
 
@@ -545,72 +544,19 @@ function downloadDocx() {
   renderApp();
 }
 
-function resizeCursorCanvas() {
-  if (!cursorCanvas || !cursorContext) return;
-  const scale = Math.min(window.devicePixelRatio || 1, 2);
-  cursorCanvas.width = Math.round(window.innerWidth * scale);
-  cursorCanvas.height = Math.round(window.innerHeight * scale);
-  cursorContext.setTransform(scale, 0, 0, scale, 0, 0);
-}
-
-function drawCursorTrail() {
-  cursorFrame = 0;
-  if (!cursorContext) return;
-  const now = performance.now();
-  cursorContext.clearRect(0, 0, window.innerWidth, window.innerHeight);
-  cursorPoints = cursorPoints.filter((point) => now - point.time < 600);
-  for (let index = 1; index < cursorPoints.length; index += 1) {
-    const point = cursorPoints[index];
-    const opacity = (1 - (now - point.time) / 600) * 0.82;
-    cursorContext.globalAlpha = opacity;
-    cursorContext.strokeStyle = point.color;
-    cursorContext.lineWidth = 4 * opacity + 0.7;
-    cursorContext.lineCap = "round";
-    cursorContext.lineJoin = "round";
-    cursorContext.shadowColor = point.color;
-    cursorContext.shadowBlur = 14 * opacity;
-    cursorContext.beginPath();
-    cursorContext.moveTo(cursorPoints[index - 1].x, cursorPoints[index - 1].y);
-    cursorContext.lineTo(point.x, point.y);
-    cursorContext.stroke();
-  }
-  cursorContext.globalAlpha = 1;
-  cursorContext.shadowBlur = 0;
-  if (cursorPoints.length > 1) cursorFrame = requestAnimationFrame(drawCursorTrail);
-}
-
 function initCursorEffect() {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches || matchMedia("(pointer: coarse)").matches) return;
   const glow = document.getElementById("cursor-glow");
-  cursorCanvas = document.getElementById("cursor-trail");
-  cursorContext = cursorCanvas ? cursorCanvas.getContext("2d") : null;
-  resizeCursorCanvas();
-  window.addEventListener("resize", resizeCursorCanvas, { passive: true });
+  if (!glow) return;
   window.addEventListener("pointermove", (event) => {
     if (event.pointerType === "touch") return;
     glow.style.setProperty("--pointer-x", `${event.clientX}px`);
     glow.style.setProperty("--pointer-y", `${event.clientY}px`);
     glow.classList.add("is-visible");
-    const previous = cursorPoints[cursorPoints.length - 1];
-    if (previous && Math.hypot(event.clientX - previous.x, event.clientY - previous.y) < 3) return;
-    cursorPoints.push({
-      x: event.clientX,
-      y: event.clientY,
-      time: performance.now(),
-      color: TRAIL_COLORS[Math.floor(Math.random() * TRAIL_COLORS.length)]
-    });
-    if (cursorPoints.length > 100) cursorPoints.splice(0, cursorPoints.length - 100);
-    if (!cursorFrame) cursorFrame = requestAnimationFrame(drawCursorTrail);
   }, { passive: true });
-  const clearTrail = () => {
-    glow.classList.remove("is-visible");
-    cursorPoints = [];
-    if (cursorFrame) cancelAnimationFrame(cursorFrame);
-    cursorFrame = 0;
-    if (cursorContext) cursorContext.clearRect(0, 0, window.innerWidth, window.innerHeight);
-  };
-  document.documentElement.addEventListener("pointerleave", clearTrail);
-  window.addEventListener("blur", clearTrail);
+  const hideGlow = () => glow.classList.remove("is-visible");
+  document.documentElement.addEventListener("pointerleave", hideGlow);
+  window.addEventListener("blur", hideGlow);
 }
 
 function init() {
