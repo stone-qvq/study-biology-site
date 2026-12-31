@@ -32,4 +32,4 @@ python -m http.server 8000
 .\generate-wps-paper.ps1 -Subject 生物
 ```
 
-不传 `-Subject` 时默认生成生物试卷。脚本生成的文档会保存在脚本旁的 `generated-papers` 目录中，并保持在 WPS 里打开。切到 WPS 窗口并移动鼠标，即可看到彩色箭头拖尾；效果持续显示，按 `Ctrl+Shift+F12` 关闭。批处理仅对本次启动的 PowerShell 进程指定执行策略，不修改系统策略。网页下载仍支持六门学科。网页和 `.docx` 文件本身不会携带 WPS 光标动画；该效果由脚本作为透明桌面覆盖层显示。
+不传 `-Subject` 时默认生成生物试卷。脚本生成的文档会保存在脚本旁的 `generated-papers` 目录中，并保持在 WPS 里打开。待 WPS 自动切到前台后，在 WPS 窗口内移动鼠标即可看到彩色箭头拖尾；效果持续显示，按 `Ctrl+Shift+F12` 关闭。批处理仅对本次启动的 PowerShell 进程指定执行策略，不修改系统策略。网页下载仍支持六门学科。网页和 `.docx` 文件本身不会携带 WPS 光标动画；该效果由脚本作为透明桌面覆盖层显示。
