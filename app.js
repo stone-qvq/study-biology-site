@@ -347,8 +347,8 @@ function renderApp() {
           <button class="button button-quiet" id="regenerate">只换试卷预览</button>
           <button class="button button-primary" id="generate-docx">生成并下载 WPS 试卷 <span>.docx</span></button>
         </div>
-        <p class="download-hint">网页下载的试卷可在 WPS 中编辑；浏览器不能直接控制 WPS。如需在 WPS 窗口中自动输入并显示彩色箭头流线，请下载脚本后在 Windows 本机运行（支持数学、生物）。生成后切到 WPS 并移动鼠标即可看到拖尾；按 Ctrl+Shift+F12 关闭效果。</p>
-        <a class="script-download" href="generate-wps-paper.ps1" download>下载 WPS 自动生成脚本 ↗</a>
+        <p class="download-hint">网页不能直接启动本机 WPS。要在 WPS 窗口中自动输入并显示彩色箭头流线，请下载并解压启动包，双击“运行WPS试卷.bat”（支持数学、生物）。切到 WPS 并移动鼠标即可看到拖尾；按 Ctrl+Shift+F12 关闭效果。</p>
+        <a class="script-download" href="wps-flow-generator.zip" download>下载 WPS 启动包（.zip）↗</a>
         ${currentDocxUrl ? `<a class="download-again" href="${escapeHtml(currentDocxUrl)}" download="${escapeHtml(currentDocxName)}">重新下载刚生成的 ${escapeHtml(currentDocxName)} ↗</a>` : ""}
       </section>
       <section class="preview-head"><div><div class="eyebrow">02 / PREVIEW</div><h2>自动生成的试卷</h2></div><div class="preview-badges"><span>${paper ? escapeHtml(paper.subject) : "待生成"}</span><span>${state.generatedCount} 次生成</span></div></section>
