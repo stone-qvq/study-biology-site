@@ -260,7 +260,12 @@ function safeLoadState() {
 
 let state = safeLoadState();
 let statusMessage = "";
-let statusTimer = 0;
+let currentDocxUrl = "";
+let currentDocxName = "";
+let cursorCanvas = null;
+let cursorContext = null;
+let cursorPoints = [];
+let cursorFrame = 0;
 
 function saveState() {
   try {
@@ -339,13 +344,16 @@ function renderApp() {
           <select id="subject-select">${[RANDOM_SUBJECT, ...SUBJECTS].map((subject) => `<option value="${escapeHtml(subject)}" ${subject === state.subjectChoice ? "selected" : ""}>${escapeHtml(subject)}</option>`).join("")}</select>
         </label>
         <div class="control-actions">
-          <button class="button button-quiet" id="regenerate">换一份试卷</button>
-          <button class="button button-primary" id="download-docx">下载 WPS 试卷 <span>.docx</span></button>
+          <button class="button button-quiet" id="regenerate">只换试卷预览</button>
+          <button class="button button-primary" id="generate-docx">生成并下载 WPS 试卷 <span>.docx</span></button>
         </div>
+        <p class="download-hint">网页下载的试卷可在 WPS 中编辑；浏览器不能直接控制 WPS。如需在 WPS 窗口中自动输入并显示流线鼠标光效，请下载脚本后在 Windows 本机运行（支持数学、生物）。</p>
+        <a class="script-download" href="generate-wps-paper.ps1" download>下载 WPS 自动生成脚本 ↗</a>
+        ${currentDocxUrl ? `<a class="download-again" href="${escapeHtml(currentDocxUrl)}" download="${escapeHtml(currentDocxName)}">重新下载刚生成的 ${escapeHtml(currentDocxName)} ↗</a>` : ""}
       </section>
       <section class="preview-head"><div><div class="eyebrow">02 / PREVIEW</div><h2>自动生成的试卷</h2></div><div class="preview-badges"><span>${paper ? escapeHtml(paper.subject) : "待生成"}</span><span>${state.generatedCount} 次生成</span></div></section>
       <div id="paper-preview" class="paper-preview">${paper ? renderPaper(paper) : `<div class="loading-paper"><span class="loading-orbit"></span><p>正在自动生成试卷…</p></div>`}</div>
-      <footer class="site-footer"><span>题目随机抽取 · 试卷自动排版 · 不包含答案和成绩</span><span>鼠标旋转光环已启用</span></footer>
+      <footer class="site-footer"><span>题目随机抽取 · 试卷自动排版 · 不包含答案和成绩</span><span>鼠标流线光效已启用</span></footer>
     </main>
   </div>`;
 
@@ -355,26 +363,24 @@ function renderApp() {
     renderApp();
   });
   document.getElementById("regenerate").addEventListener("click", regeneratePaper);
-  document.getElementById("download-docx").addEventListener("click", downloadDocx);
+  document.getElementById("generate-docx").addEventListener("click", generateAndDownload);
 }
 
 function regeneratePaper() {
-  const button = document.getElementById("regenerate");
-  if (button) {
-    button.disabled = true;
-    button.textContent = "正在随机组卷…";
+  let generated = false;
+  try {
+    state.paper = generatePaper(state.subjectChoice);
+    state.generatedCount += 1;
+    if (currentDocxUrl) URL.revokeObjectURL(currentDocxUrl);
+    currentDocxUrl = "";
+    currentDocxName = "";
+    saveState();
+    generated = true;
+  } catch (error) {
+    statusMessage = error.message;
   }
-  window.setTimeout(() => {
-    try {
-      state.paper = generatePaper(state.subjectChoice);
-      state.generatedCount += 1;
-      saveState();
-      renderApp();
-    } catch (error) {
-      statusMessage = error.message;
-      renderApp();
-    }
-  }, 180);
+  renderApp();
+  return generated;
 }
 
 function xmlEscape(value) {
@@ -524,39 +530,126 @@ function downloadDocx() {
     regeneratePaper();
     return;
   }
-  const button = document.getElementById("download-docx");
-  button.disabled = true;
-  button.innerHTML = "正在制作文档…";
   try {
     const blob = buildDocx(state.paper);
-    const downloadUrl = URL.createObjectURL(blob);
+    if (currentDocxUrl) URL.revokeObjectURL(currentDocxUrl);
+    currentDocxUrl = URL.createObjectURL(blob);
+    currentDocxName = `高中${state.paper.subject}随机练习卷.docx`;
     const link = document.createElement("a");
-    link.href = downloadUrl;
-    link.download = `高中${state.paper.subject}随机练习卷.docx`;
+    link.href = currentDocxUrl;
+    link.download = currentDocxName;
     document.body.appendChild(link);
     link.click();
     link.remove();
-    window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 1500);
-    statusMessage = "WPS 试卷已生成并开始下载";
+    statusMessage = `已生成 ${currentDocxName}，请在浏览器“下载”目录中打开`;
   } catch (error) {
     statusMessage = `文档生成失败：${error.message}`;
   }
   renderApp();
 }
 
+function generateAndDownload() {
+  if (regeneratePaper()) downloadDocx();
+}
+
+function resizeCursorCanvas() {
+  if (!cursorCanvas || !cursorContext) return;
+  const scale = Math.min(window.devicePixelRatio || 1, 2);
+  cursorCanvas.width = Math.round(window.innerWidth * scale);
+  cursorCanvas.height = Math.round(window.innerHeight * scale);
+  cursorContext.setTransform(scale, 0, 0, scale, 0, 0);
+}
+
+function drawCursorStream() {
+  cursorFrame = 0;
+  if (!cursorContext) return;
+  const now = performance.now();
+  cursorContext.clearRect(0, 0, window.innerWidth, window.innerHeight);
+  cursorPoints = cursorPoints.filter((point) => now - point.time < 680);
+  if (cursorPoints.length > 1) {
+    const first = cursorPoints[0];
+    const last = cursorPoints[cursorPoints.length - 1];
+    const fade = Math.min(1, (now - first.time + 90) / 180);
+    const gradient = cursorContext.createLinearGradient(first.x, first.y, last.x, last.y);
+    gradient.addColorStop(0, "rgba(117,155,240,0.12)");
+    gradient.addColorStop(0.35, "rgba(155,131,231,0.86)");
+    gradient.addColorStop(0.7, "rgba(85,191,164,0.86)");
+    gradient.addColorStop(1, "rgba(239,154,120,0.06)");
+
+    const trace = (offset) => {
+      cursorContext.beginPath();
+      cursorContext.moveTo(first.x, first.y + offset);
+      for (let index = 1; index < cursorPoints.length - 1; index += 1) {
+        const point = cursorPoints[index];
+        const next = cursorPoints[index + 1];
+        const midX = (point.x + next.x) / 2;
+        const midY = (point.y + next.y) / 2 + offset;
+        cursorContext.quadraticCurveTo(point.x, point.y + offset, midX, midY);
+      }
+      cursorContext.lineTo(last.x, last.y + offset);
+    };
+
+    cursorContext.globalAlpha = fade * 0.2;
+    cursorContext.strokeStyle = gradient;
+    cursorContext.lineWidth = 15;
+    cursorContext.lineCap = "round";
+    cursorContext.lineJoin = "round";
+    cursorContext.shadowColor = "#9b83e7";
+    cursorContext.shadowBlur = 19;
+    trace(0);
+    cursorContext.stroke();
+
+    cursorContext.globalAlpha = fade * 0.75;
+    cursorContext.lineWidth = 4.2;
+    cursorContext.shadowBlur = 9;
+    trace(0);
+    cursorContext.stroke();
+
+    cursorContext.globalAlpha = fade * 0.42;
+    cursorContext.lineWidth = 1;
+    cursorContext.shadowBlur = 0;
+    trace(-3.5);
+    cursorContext.stroke();
+    trace(3.5);
+    cursorContext.stroke();
+  }
+  cursorContext.globalAlpha = 1;
+  cursorContext.shadowBlur = 0;
+  if (cursorPoints.length > 1) cursorFrame = requestAnimationFrame(drawCursorStream);
+}
+
 function initCursorEffect() {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches || matchMedia("(pointer: coarse)").matches) return;
   const glow = document.getElementById("cursor-glow");
-  if (!glow) return;
+  cursorCanvas = document.getElementById("cursor-stream");
+  cursorContext = cursorCanvas ? cursorCanvas.getContext("2d") : null;
+  if (!glow || !cursorContext) return;
+  resizeCursorCanvas();
+  window.addEventListener("resize", resizeCursorCanvas, { passive: true });
   window.addEventListener("pointermove", (event) => {
     if (event.pointerType === "touch") return;
     glow.style.setProperty("--pointer-x", `${event.clientX}px`);
     glow.style.setProperty("--pointer-y", `${event.clientY}px`);
     glow.classList.add("is-visible");
+    const previous = cursorPoints[cursorPoints.length - 1];
+    if (previous && Math.hypot(event.clientX - previous.x, event.clientY - previous.y) < 2) return;
+    cursorPoints.push({
+      x: event.clientX,
+      y: event.clientY,
+      time: performance.now()
+    });
+    if (cursorPoints.length > 70) cursorPoints.splice(0, cursorPoints.length - 70);
+    if (!cursorFrame) cursorFrame = requestAnimationFrame(drawCursorStream);
   }, { passive: true });
-  const hideGlow = () => glow.classList.remove("is-visible");
-  document.documentElement.addEventListener("pointerleave", hideGlow);
-  window.addEventListener("blur", hideGlow);
+  const clearStream = () => {
+    glow.classList.remove("is-visible");
+    cursorPoints = [];
+    if (cursorFrame) cancelAnimationFrame(cursorFrame);
+    cursorFrame = 0;
+    cursorContext.clearRect(0, 0, window.innerWidth, window.innerHeight);
+  };
+  document.documentElement.addEventListener("pointerleave", clearStream);
+  window.addEventListener("blur", clearStream);
 }
 
 function init() {
